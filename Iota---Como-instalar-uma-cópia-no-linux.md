@@ -14,7 +14,7 @@ Os ambientes testados e suportados são ambientes linux, embora seja possivel te
 
 Todo commit é automaticamente testado no [Travis](http://travis-ci.org/AwareTI/Iota).
 
-Como o sistema ainda esta em desenvolvimento constante, se você fazer uma copia hoje, para atualizar, talvez seja necessário executar scripts para atualizar seu banco de dados. Todos os scripts ficam em [/documents](https://github.com/W3CBrasil/Iota/tree/master/documents) porém você precisa saber quais executar e nos momentos certos. Caso você precise disso, pode perguntar como [issue](https://github.com/AwareTI/Iota/issues).
+Como o sistema ainda esta em desenvolvimento constante, se você fazer uma copia hoje, para atualizar, talvez seja necessário executar scripts para atualizar seu banco de dados. Todos os scripts ficam em [/documents](https://github.com/AwareTI/Iota/tree/master/documents) porém você precisa saber quais executar e nos momentos certos. Caso você precise disso, pode perguntar como [issue](https://github.com/AwareTI/Iota/issues).
 
 Instalando no debian 6
 =====
@@ -64,7 +64,7 @@ Eu gosto de instalar especialmente o modulo `DBD::Pg` antes, pois ele depende do
 
 depois disso, baixe o código mais recente do Iota.
 
-    $ git clone git://github.com/W3CBrasil/Iota.git
+    $ git clone git://github.com/AwareTI/Iota.git
 
 Troque para o branch production pois apenas nele o código é estavel.
 
@@ -213,7 +213,7 @@ Aproveite para criar a pasta de upload de arquivos:
 Entre na pasta do public_html e faça o git clone:
 
     # cd public_html
-    # git clone git://github.com/W3CBrasil/Iota-Admin-Frontend.git
+    # git clone git://github.com/AwareTI/Iota-Admin-Frontend.git
 
 Depois de fazer o download, mude o nome da pasta Iota-Admin-Frontend para apenas "frontend"
 
