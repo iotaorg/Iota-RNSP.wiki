@@ -16,7 +16,7 @@ Todo commit é automaticamente testado no [Travis](http://travis-ci.org/AwareTI/
 
 Como o sistema ainda esta em desenvolvimento constante, se você fazer uma copia hoje, para atualizar, talvez seja necessário executar scripts para atualizar seu banco de dados. Todos os scripts ficam em [/documents](https://github.com/AwareTI/Iota/tree/master/documents) porém você precisa saber quais executar e nos momentos certos. Caso você precise disso, pode perguntar como [issue](https://github.com/AwareTI/Iota/issues).
 
-Instalando no debian 6
+Instalando no debian 6 | ubuntu | debians like
 =====
 
 Como o debian 6 nao tem o postgres 9.1 diretamente, você precisa adicionar no `/etc/apt/sources.list`
@@ -74,10 +74,11 @@ e agora vamos instalar todas as deps via cpanm.
     $ cpanm -n Module::Install Catalyst::Devel Text::CSV JSON::Any MooseX::Types::JSON
     $ cpanm -n Catalyst::Plugin::Assets
     $ cpanm XML::Simple
+    $ cpanm -n App::Sqitch
     $ cpanm -n DBIx::Class
     $ cpanm -n install-deps .
 
-As vezes nem todos os modulos instalam de primeira, talvez seja necessário executar novamente o `cpanm -n install-deps .`. Lembre-se que estão sendo instalados sem testar, pois "confio" que no debian 6 eles estão estaveis. você pode deve remover o `-n` em outras versões de linux.
+As vezes nem todos os módulos instalam de primeira, talvez seja necessário executar novamente o `cpanm -n install-deps .`. Lembre-se que estão sendo instalados sem testar, pois "confio" que no debian 6 eles estão estaveis. você pode deve remover o `-n` em outras versões de linux.
 
 Para verificar se tudo foi instalado, você pode executar:
 
@@ -86,7 +87,7 @@ isso vai executar o servidor de desenvolvimento do catalyst. A mensagem na tela 
 
 `HTTP::Server::PSGI: Accepting connections at http://0:3000/` ou algum modulo não foi instalado ( e vai aparecer qual é ). Depois disso, você pode parar o processo com ctrl+c para dar um kill.
 
-Agora que temos o projeto e as dependencias rodando, precisamos configurar o postgres para aceitar as coneções para podemos criar o banco.
+Agora que temos o projeto e as dependências rodando, precisamos configurar o postgres para aceitar as conexões para podemos criar o banco.
 
 Volte para o usuario `root` e entre no usuario `postgres`.
 
@@ -115,12 +116,25 @@ Agora você pode sair do usuario postgres e entrar novamente no usuário que voc
     $ exit
     # su iota-app
 
-Vá até a pasta do git e execute o arquivo de deploy, para popular o banco com as tabelas e funções.
+vá para a pasta raiz do projeto.
+
+Abra o arquivo sqitch.conf e configure ele até ficar parecido com o abaixo:
+
+    [core "pg"]
+        # client = psql
+        username = postgres
+        password = in-postgres-we-trust
+        db_name =  iota_production
+        host = 127.0.0.1
+
+Depois, execute o arquivo de deploy, para popular o banco com as tabelas e funções.
 
     $ cd Iota
-    $ perl script/deploy.pl
+    $ sqitch deploy
 
 >> o nome do banco por padrão é iota_production e o usuario postgres, mas você pode mudar em `iota.conf`
+
+Sempre que você precisar atualizar o banco, execute `sqitch deploy`
 
 Feito isso, você já tem um banco de testes populado. Para saber se esta tudo funcionando, execute:
 
