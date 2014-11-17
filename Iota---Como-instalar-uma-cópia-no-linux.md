@@ -34,7 +34,7 @@ Feito isso, execute:
     # apt-get install bzip2 gzip less git
     # apt-get install nginx
     # apt-get install libexpat1
-    # apt-get install libexpat1-dev
+    # apt-get install libexpat1-dev libxml2-dev
     # apt-get install curl
 
 Com tudo isso instalado, você agora precisa configurar o postgres e o nginx. Mas antes, podemos instalar o perl 5 versão 16. O melhor nesse caso, é criar um usuário apenas para a aplicação e instalar um ambiente de modulos perls inteiramente para ele.
