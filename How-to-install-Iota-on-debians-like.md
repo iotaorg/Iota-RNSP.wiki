@@ -78,9 +78,9 @@ and now we will install all deps via cpanm.
     $ cpanm XML::Simple
     $ cpanm -n App::Sqitch
     $ cpanm -n DBIx::Class
-    $ cpanm -n install-deps .
+    $ cpanm -n installdeps .
 
-Sometimes not all modules installed at first, so you may need to rerun the `cpanm-n install-deps.`. Remember being installed without testing because I "trust" that they are stable in debian. 
+Sometimes not all modules installed at first, so you may need to rerun the `cpanm-n installdeps.`. Remember being installed without testing because I "trust" that they are stable in debian. 
 
 To verify that everything has been installed, you can run:
 
