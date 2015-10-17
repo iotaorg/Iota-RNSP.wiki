@@ -73,14 +73,8 @@ Switch to branch `production` because only code it is stable.
 
 and now we will install all deps via cpanm.
 
-    $ cpanm -n Module::Install Catalyst::Devel Text::CSV JSON::Any MooseX::Types::JSON
-    $ cpanm -n Catalyst::Plugin::Assets
-    $ cpanm XML::Simple
-    $ cpanm -n App::Sqitch
-    $ cpanm -n DBIx::Class
-    $ cpanm -n installdeps .
-
-Sometimes not all modules installed at first, so you may need to rerun the `cpanm-n installdeps.`. Remember being installed without testing because I "trust" that they are stable in debian. 
+    $ cpanm -n Module::Install Catalyst::Devel 
+    $ cpanm -n --installdeps .
 
 To verify that everything has been installed, you can run:
 
