@@ -17,7 +17,7 @@ Every commit is automatically tested in the [Travis](http://travis-ci.org/AwareT
 Installing on debian 6 | ubuntu | debians Like
 =====
 
-How debian 6 has no postgres 9.1 directly, you need to `/etc/apt/sources.list`
+As debian 6 has no postgres 9.1 directly, you need to `/etc/apt/sources.list`
 
     # backports for postgres 9.1
     deb http://backports.debian.org/debian-backports squeeze-backports main contrib non-free
@@ -31,13 +31,11 @@ That done, run:
     # apt-get -t squeeze-backports install postgresql-contrib-9.1
     # apt-get -t squeeze-backports install postgresql-contrib postgresql-server-dev-9.1
     # apt-get install build-essential
-    # apt-get install bzip2 gzip less git
+    # apt-get install curl bzip2 gzip less git
     # apt-get install nginx
-    # apt-get install libexpat1
-    # apt-get install libexpat1-dev libxml2-dev
-    # apt-get install curl
-
-With all this installed, you now need to configure postgres and nginx. But before we can install the perl version 5 16. The best in this case is to create a user to only install an application and environment modules perls entirely to him.
+    # apt-get install libexpat1 libexpat1-dev libxml2-dev
+    
+when you have all this installed, you can configure postgres and nginx. But before we can install the perl version 5.16. The best in this case is to create a user to only install an application and environment modules perls entirely to him.
 
     # adduser iota-app
     # su iota-app
