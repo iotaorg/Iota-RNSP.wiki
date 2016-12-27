@@ -33,7 +33,7 @@ That done, run:
     # apt-get install build-essential
     # apt-get install curl bzip2 gzip less git
     # apt-get install nginx
-    # apt-get install libexpat1 libexpat1-dev libxml2-dev
+    # apt-get install libexpat1 libexpat1-dev libxml2-dev exiv2
     
 when you have all this installed, you can configure postgres and nginx. But before we can install the perl version 5.16. The best in this case is to create a user to only install an application and environment modules perls entirely to him.
 
