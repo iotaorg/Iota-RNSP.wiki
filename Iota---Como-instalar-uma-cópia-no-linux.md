@@ -76,7 +76,7 @@ e agora vamos instalar todas as deps via cpanm.
     $ cpanm XML::Simple
     $ cpanm -n App::Sqitch
     $ cpanm -n DBIx::Class
-    $ cpanm -n installdeps .
+    $ cpanm -n App::installdeps .
 
 As vezes nem todos os módulos instalam de primeira, talvez seja necessário executar novamente o `cpanm -n installdeps .`. Lembre-se que estão sendo instalados sem testar, pois "confio" que no debian 6 eles estão estaveis. você pode deve remover o `-n` em outras versões de linux.
 
